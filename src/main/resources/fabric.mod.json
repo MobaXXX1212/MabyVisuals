@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "myclient",
+  "version": "${version}",
+  "name": "MyClient",
+  "description": "Client visuals: HUD, ESP, pulse cosmetics, no-shake, fullbright, hitboxes, config GUI",
+  "authors": ["You"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ru.myclient.MyClient"]
+  },
+  "mixins": ["myclient.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
