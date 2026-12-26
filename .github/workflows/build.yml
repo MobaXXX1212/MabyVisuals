@@ -1,0 +1,10 @@
+myclient/
+├── .github/workflows/build.yml      ← создаёшь (п.2)
+├── gradle.properties
+├── build.gradle
+├── settings.gradle
+├── gradle/wrapper/gradle-wrapper.properties   ← ОБЯЗАТЕЛЬНО (п.3)
+├── gradlew                          ← ОБЯЗАТЕЛЬНО
+├── gradlew.bat                      ← ОБЯЗАТЕЛЬНО
+├── gradle/wrapper/gradle-wrapper.jar ← ОБЯЗАТЕЛЬНО (иначе Actions не запустит wrapper)
+└── src/...                          ← весь твой код (Pulse, EspRenderer, конфиг, миксины...)
