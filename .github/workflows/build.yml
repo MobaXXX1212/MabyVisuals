@@ -1,10 +1,39 @@
-myclient/
-├── .github/workflows/build.yml      ← создаёшь (п.2)
-├── gradle.properties
-├── build.gradle
-├── settings.gradle
-├── gradle/wrapper/gradle-wrapper.properties   ← ОБЯЗАТЕЛЬНО (п.3)
-├── gradlew                          ← ОБЯЗАТЕЛЬНО
-├── gradlew.bat                      ← ОБЯЗАТЕЛЬНО
-├── gradle/wrapper/gradle-wrapper.jar ← ОБЯЗАТЕЛЬНО (иначе Actions не запустит wrapper)
-└── src/...                          ← весь твой код (Pulse, EspRenderer, конфиг, миксины...)
+name: Build jar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Grant execute to gradlew
+        run: chmod +x gradlew
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}
+
+      - name: Build
+        run: ./gradlew build
+
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: myclient-jar
+          path: build/libs/*.jar
+          retention-days: 30
