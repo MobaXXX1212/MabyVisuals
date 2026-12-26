@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "ru.myclient.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "TitleScreenMixin",
+    "WorldRendererMixin",
+    "HitboxRendererMixin",
+    "HeldItemRendererMixin",
+    "MapRendererMixin",
+    "CameraMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
